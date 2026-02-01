@@ -18,3 +18,6 @@ class series(movie):
 
     def play(self):
         self.plays+=1
+
+    def __str__(self):
+        return f"{self.title} S{self.season:02d}E{self.episode:02d}"
