@@ -12,6 +12,8 @@ class movie():
 
     def __str__(self):
         return f'{self.title} ({self.release_year})'
+    
+
 
 
 class series(movie):
@@ -25,3 +27,19 @@ class series(movie):
 
     def __str__(self):
         return f"{self.title} S{self.season:02d}E{self.episode:02d}"
+    
+
+
+def get_movies(objects, cls=movie, cls2=series):
+    movies=[]
+    for i in objects:
+        if isinstance(i,cls) and not isinstance(i,cls2):
+            movies.append(i)
+    return movies.sort()
+
+def get_series(objects, cls=series):
+    series=[]
+    for i in objects:
+        if isinstance(i,cls):
+            series.append(i)
+    return series.sort()
