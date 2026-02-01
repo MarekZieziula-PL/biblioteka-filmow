@@ -56,3 +56,7 @@ def generate_views():
 def generate_views_x_10():
     for i in range(10):
         generate_views()
+
+def top_titles(objects, n):
+    sorted_objects = sorted(objects, key=lambda x: x.plays, reverse=True)
+    return sorted_objects[:n]
