@@ -8,6 +8,8 @@ class movie():
     def play(self):
         self.plays+=1
 
+    def __str__(self):
+        return f'{self.title} ({self.release_year})'
 
 
 class series(movie):
