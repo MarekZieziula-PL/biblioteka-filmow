@@ -30,16 +30,21 @@ class series(movie):
     
 
 
-def get_movies(objects, cls=movie, cls2=series):
+def get_movies(objects=catalog, cls=movie, cls2=series):
     movies=[]
     for i in objects:
         if isinstance(i,cls) and not isinstance(i,cls2):
             movies.append(i)
     return movies.sort()
 
-def get_series(objects, cls=series):
+def get_series(objects=catalog, cls=series):
     series=[]
     for i in objects:
         if isinstance(i,cls):
             series.append(i)
     return series.sort()
+
+def search(title,objects=catalog):
+    for i in objects:
+        if i.title==title:
+            return i
