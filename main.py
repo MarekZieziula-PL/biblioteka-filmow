@@ -5,7 +5,8 @@ class movie():
         self.genre=genre
         self.plays=plays
 
-
+    def play(self):
+        self.play+=1
 
 
 
@@ -15,4 +16,5 @@ class series(movie):
         self.episode=episode
         self.season=season
 
-
+    def play(self):
+        self.play+=1
