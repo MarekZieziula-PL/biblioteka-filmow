@@ -1,3 +1,5 @@
+import random
+
 catalog=[]
 
 class movie():
@@ -14,8 +16,6 @@ class movie():
         return f'{self.title} ({self.release_year})'
     
 
-
-
 class series(movie):
     def __init__(self,episode,season,*args,**kwargs):
         super().__init__(*args, **kwargs)
@@ -28,7 +28,6 @@ class series(movie):
     def __str__(self):
         return f"{self.title} S{self.season:02d}E{self.episode:02d}"
     
-
 
 def get_movies(objects=catalog, cls=movie, cls2=series):
     movies=[]
@@ -48,3 +47,12 @@ def search(title,objects=catalog):
     for i in objects:
         if i.title==title:
             return i
+        
+def generate_views():
+    object=random.choice(catalog)
+    number=random.randint(1,100)
+    object.plays+=number
+
+def generate_views_x_10():
+    for i in range(10):
+        generate_views()
