@@ -6,7 +6,7 @@ class movie():
         self.plays=plays
 
     def play(self):
-        self.play+=1
+        self.plays+=1
 
 
 
@@ -17,4 +17,4 @@ class series(movie):
         self.season=season
 
     def play(self):
-        self.play+=1
+        self.plays+=1
